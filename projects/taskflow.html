@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+  background: #f0f2f5;
+  color: #1a1a2e;
+  display: flex;
+  height: 100vh;
+}
+.sidebar {
+  width: 60px;
+  background: white;
+  border-right: 1px solid #e4e7ec;
+  padding: 18px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.sidebar-logo {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #4f6ef7, #7c5cf5);
+  border-radius: 10px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sidebar-logo::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 2.5px solid white;
+  border-radius: 3px;
+}
+.sidebar-item {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.sidebar-item.active {
+  background: #f0f2ff;
+}
+.sidebar-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.dot-blue { background: #4f6ef7; }
+.dot-green { background: #22c55e; }
+.dot-orange { background: #f59e0b; }
+.dot-purple { background: #a855f7; }
+.dot-gray { background: #cbd5e1; }
+.sidebar-sep {
+  width: 24px;
+  height: 1px;
+  background: #e4e7ec;
+  margin: 8px 0;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 32px;
+  background: white;
+  border-bottom: 1px solid #e4e7ec;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.topbar-left h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+.project-badge {
+  font-size: 11px;
+  background: #f0f2ff;
+  color: #4f6ef7;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.avatar-group {
+  display: flex;
+}
+.mini-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid white;
+  margin-left: -8px;
+}
+.mini-avatar:first-child { margin-left: 0; }
+.mini-avatar.av1 { background: linear-gradient(135deg, #4f6ef7, #7c5cf5); }
+.mini-avatar.av2 { background: linear-gradient(135deg, #22c55e, #16a34a); }
+.mini-avatar.av3 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.mini-avatar.av-more {
+  background: #f0f2f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #64748b;
+  font-weight: 600;
+}
+.btn-new {
+  padding: 8px 18px;
+  background: #4f6ef7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-new::before {
+  content: '+';
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.board {
+  flex: 1;
+  padding: 24px 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  overflow: hidden;
+}
+.column {
+  background: #f7f8fa;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.column-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+.column-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.col-todo .column-dot { background: #94a3b8; }
+.col-progress .column-dot { background: #4f6ef7; }
+.col-done .column-dot { background: #22c55e; }
+.column-count {
+  font-size: 12px;
+  color: #94a3b8;
+  background: white;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+.task-card {
+  background: white;
+  border-radius: 10px;
+  padding: 14px;
+  border-left: 3px solid;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.col-todo .task-card { border-left-color: #94a3b8; }
+.col-progress .task-card { border-left-color: #4f6ef7; }
+.col-done .task-card { border-left-color: #22c55e; }
+.task-tag {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+.tag-design {
+  background: #fce7f3;
+  color: #be185d;
+}
+.tag-dev {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+.tag-bug {
+  background: #fee2e2;
+  color: #dc2626;
+}
+.tag-feature {
+  background: #d1fae5;
+  color: #059669;
+}
+.tag-research {
+  background: #fef3c7;
+  color: #d97706;
+}
+.tag-docs {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+.task-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.task-desc {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.task-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.task-date {
+  font-size: 10px;
+  color: #94a3b8;
+}
+.task-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+.task-avatar.ta1 { background: linear-gradient(135deg, #4f6ef7, #7c5cf5); }
+.task-avatar.ta2 { background: linear-gradient(135deg, #22c55e, #16a34a); }
+.task-avatar.ta3 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.task-avatar.ta4 { background: linear-gradient(135deg, #ec4899, #be185d); }
+.task-checks {
+  font-size: 10px;
+  color: #94a3b8;
+}
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo"></div>
+    <div class="sidebar-item active"><div class="sidebar-dot dot-blue"></div></div>
+    <div class="sidebar-item"><div class="sidebar-dot dot-green"></div></div>
+    <div class="sidebar-item"><div class="sidebar-dot dot-orange"></div></div>
+    <div class="sidebar-sep"></div>
+    <div class="sidebar-item"><div class="sidebar-dot dot-purple"></div></div>
+    <div class="sidebar-item"><div class="sidebar-dot dot-gray"></div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1>Mis Proyectos</h1>
+        <span class="project-badge">Sprint 14</span>
+      </div>
+      <div class="topbar-right">
+        <div class="avatar-group">
+          <div class="mini-avatar av1"></div>
+          <div class="mini-avatar av2"></div>
+          <div class="mini-avatar av3"></div>
+          <div class="mini-avatar av-more">+3</div>
+        </div>
+        <button class="btn-new">Nueva tarea</button>
+      </div>
+    </header>
+
+    <div class="board">
+      <div class="column col-todo">
+        <div class="column-header">
+          <div class="column-title">
+            <div class="column-dot"></div>
+            Por hacer
+          </div>
+          <div class="column-count">3</div>
+        </div>
+        <div class="task-card">
+          <span class="task-tag tag-design">Diseno</span>
+          <div class="task-title">Redisenar pagina de perfil</div>
+          <div class="task-desc">Actualizar layout con el nuevo sistema de componentes</div>
+          <div class="task-meta">
+            <span class="task-date">Feb 20</span>
+            <div class="task-avatar ta1"></div>
+          </div>
+        </div>
+        <div class="task-card">
+          <span class="task-tag tag-research">Research</span>
+          <div class="task-title">Analisis de competidores</div>
+          <div class="task-desc">Revisar funcionalidades de 5 plataformas similares</div>
+          <div class="task-meta">
+            <span class="task-date">Feb 22</span>
+            <div class="task-avatar ta3"></div>
+          </div>
+        </div>
+        <div class="task-card">
+          <span class="task-tag tag-docs">Docs</span>
+          <div class="task-title">Documentar API v2</div>
+          <div class="task-desc">Endpoints nuevos de autenticacion y permisos</div>
+          <div class="task-meta">
+            <span class="task-date">Feb 24</span>
+            <div class="task-avatar ta2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="column col-progress">
+        <div class="column-header">
+          <div class="column-title">
+            <div class="column-dot"></div>
+            En progreso
+          </div>
+          <div class="column-count">2</div>
+        </div>
+        <div class="task-card">
+          <span class="task-tag tag-dev">Desarrollo</span>
+          <div class="task-title">Integrar pasarela de pago</div>
+          <div class="task-desc">Conectar Stripe API con el flujo de checkout</div>
+          <div class="task-meta">
+            <span class="task-checks">3/5 subtareas</span>
+            <div class="task-avatar ta2"></div>
+          </div>
+        </div>
+        <div class="task-card">
+          <span class="task-tag tag-bug">Bug</span>
+          <div class="task-title">Fix notificaciones duplicadas</div>
+          <div class="task-desc">Los usuarios reciben emails dobles al cambiar estado</div>
+          <div class="task-meta">
+            <span class="task-date">Feb 18</span>
+            <div class="task-avatar ta4"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="column col-done">
+        <div class="column-header">
+          <div class="column-title">
+            <div class="column-dot"></div>
+            Completado
+          </div>
+          <div class="column-count">2</div>
+        </div>
+        <div class="task-card">
+          <span class="task-tag tag-feature">Feature</span>
+          <div class="task-title">Sistema de roles y permisos</div>
+          <div class="task-desc">Admin, editor y viewer con permisos granulares</div>
+          <div class="task-meta">
+            <span class="task-checks">5/5 subtareas</span>
+            <div class="task-avatar ta1"></div>
+          </div>
+        </div>
+        <div class="task-card">
+          <span class="task-tag tag-design">Diseno</span>
+          <div class="task-title">Design system v2.0</div>
+          <div class="task-desc">Componentes actualizados con tokens de color nuevos</div>
+          <div class="task-meta">
+            <span class="task-date">Feb 15</span>
+            <div class="task-avatar ta3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentina Dev | Desarrolladora Web Freelance</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">&lt;V/&gt;</div>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">&lt;V/&gt;</a>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#about" class="nav-link" data-i18n="nav.about">Sobre mi</a>
+                <a href="#services" class="nav-link" data-i18n="nav.services">Servicios</a>
+                <a href="#portfolio" class="nav-link" data-i18n="nav.portfolio">Portfolio</a>
+                <a href="#testimonials" class="nav-link" data-i18n="nav.testimonials">Testimonios</a>
+                <a href="#contact" class="nav-link nav-link--cta" data-i18n="nav.cta">Hablemos</a>
+            </div>
+            <div class="lang-switch" id="lang-switch">
+                <button class="lang-btn active" data-lang="es">ES</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-gradient"></div>
+            <div class="hero-grid"></div>
+            <div class="hero-orb hero-orb--1"></div>
+            <div class="hero-orb hero-orb--2"></div>
+            <div class="hero-orb hero-orb--3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge reveal">
+                <span class="hero-badge-dot"></span>
+                <span data-i18n="hero.badge">Disponible para proyectos</span>
+            </div>
+            <h1 class="hero-title reveal">
+                <span class="hero-title-line" data-i18n="hero.title1">Creo experiencias</span>
+                <span class="hero-title-line hero-title-line--accent" data-i18n="hero.title2">digitales que</span>
+                <span class="hero-title-line" data-i18n="hero.title3">convierten.</span>
+            </h1>
+            <p class="hero-subtitle reveal" data-i18n="hero.subtitle">
+                Desarrolladora web freelance especializada en sitios que no solo se ven increibles,
+                sino que generan resultados reales para tu negocio.
+            </p>
+            <div class="hero-actions reveal">
+                <a href="#portfolio" class="btn btn--primary">
+                    <span data-i18n="hero.cta1">Ver mi trabajo</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+                <a href="#contact" class="btn btn--outline" data-i18n="hero.cta2">Solicitar presupuesto</a>
+            </div>
+            <div class="hero-stats reveal">
+                <div class="hero-stat">
+                    <span class="hero-stat-number" data-count="47">0</span>+
+                    <span class="hero-stat-label" data-i18n="hero.stat1">Proyectos entregados</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" data-count="32">0</span>+
+                    <span class="hero-stat-label" data-i18n="hero.stat2">Clientes satisfechos</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" data-count="3">0</span>+
+                    <span class="hero-stat-label" data-i18n="hero.stat3">Años de experiencia</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="hero-scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-visual reveal">
+                    <div class="about-image-wrapper">
+                        <div class="about-image-placeholder">
+                            <img src="foto.jpg" data-i18n-alt="about.img_alt" alt="Valentina - Desarrolladora Web" class="about-photo">
+                        </div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-tag reveal" data-i18n="about.tag">Sobre mi</span>
+                    <h2 class="section-title reveal">
+                        <span data-i18n="about.title1">No solo escribo código.</span><br>
+                        <span class="text-gradient" data-i18n="about.title2">Resuelvo problemas.</span>
+                    </h2>
+                    <p class="about-text reveal" data-i18n="about.text1">
+                        Soy una desarrolladora web con +3 años de experiencia creando sitios web y aplicaciones
+                        que ayudan a negocios a crecer en el mundo digital. Me especializo en desarrollo frontend
+                        con React y Next.js, pero tambien manejo el backend con Node.js.
+                    </p>
+                    <p class="about-text reveal" data-i18n="about.text2">
+                        Mi enfoque va más allá del código: entiendo tus objetivos de negocio y los traduzco
+                        en soluciónes digitales que realmente funcionan. Cada pixel, cada interacción, cada linea
+                        de código tiene un propósito.
+                    </p>
+                    <div class="about-highlights reveal">
+                        <div class="about-highlight">
+                            <div class="about-highlight-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                            </div>
+                            <div>
+                                <strong data-i18n="about.h1_title">Rápida y eficiente</strong>
+                                <p data-i18n="about.h1_desc">Entrega puntual, siempre. Tu tiempo importa tanto como el mio.</p>
+                            </div>
+                        </div>
+                        <div class="about-highlight">
+                            <div class="about-highlight-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                            </div>
+                            <div>
+                                <strong data-i18n="about.h2_title">Comunicación clara</strong>
+                                <p data-i18n="about.h2_desc">Te mantengo al tanto en cada paso. Sin sorpresas, sin jerga innecesaria.</p>
+                            </div>
+                        </div>
+                        <div class="about-highlight">
+                            <div class="about-highlight-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                            </div>
+                            <div>
+                                <strong data-i18n="about.h3_title">Obsesion por el detalle</strong>
+                                <p data-i18n="about.h3_desc">Las pequeñas cosas marcan la diferencia entre bueno y extraordinario.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag reveal" data-i18n="services.tag">Servicios</span>
+                <h2 class="section-title reveal">
+                    <span data-i18n="services.title1">Soluciones que se adaptan</span><br>
+                    <span class="text-gradient" data-i18n="services.title2">a lo que necesitas.</span>
+                </h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-number">01</div>
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title" data-i18n="service1.title">Desarrollo Web a Medida</h3>
+                    <p class="service-desc" data-i18n="service1.desc">Sitios web unicos, rapidos y optimizados para SEO. Desde landing pages hasta plataformas complejas, todo hecho a medida para tu marca.</p>
+                    <ul class="service-features">
+                        <li data-i18n="service1.f1">Landing pages de alta conversión</li>
+                        <li data-i18n="service1.f2">Sitios corporativos</li>
+                        <li data-i18n="service1.f3">Blogs y portfolios</li>
+                        <li data-i18n="service1.f4">Optimización SEO incluida</li>
+                    </ul>
+                </div>
+                <div class="service-card service-card--featured reveal">
+                    <div class="service-badge" data-i18n="services.badge">Mas solicitado</div>
+                    <div class="service-number">02</div>
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title" data-i18n="service2.title">E-commerce & Tiendas Online</h3>
+                    <p class="service-desc" data-i18n="service2.desc">Tiendas online que venden. Integro pasarelas de pago, gestión de inventario y una experiencia de compra fluida que maximiza conversiónes.</p>
+                    <ul class="service-features">
+                        <li data-i18n="service2.f1">Shopify / WooCommerce / Custom</li>
+                        <li data-i18n="service2.f2">Pasarelas de pago integradas</li>
+                        <li data-i18n="service2.f3">Panel de administración</li>
+                        <li data-i18n="service2.f4">Diseño responsive premium</li>
+                    </ul>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-number">03</div>
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title" data-i18n="service3.title">Aplicaciones Web (SPA/PWA)</h3>
+                    <p class="service-desc" data-i18n="service3.desc">Aplicaciones web modernas con React o Next.js. Rápidas, interactivas y con experiencia de usuario nativa. Ideales para SaaS y dashboards.</p>
+                    <ul class="service-features">
+                        <li data-i18n="service3.f1">React / Next.js / Vue</li>
+                        <li data-i18n="service3.f2">APIs REST y GraphQL</li>
+                        <li data-i18n="service3.f3">Autenticación y roles</li>
+                        <li data-i18n="service3.f4">Deploy y mantenimiento</li>
+                    </ul>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-number">04</div>
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title" data-i18n="service4.title">Rediseño & Optimización</h3>
+                    <p class="service-desc" data-i18n="service4.desc">Tu web actual no convierte? La rediseño con foco en UX, velocidad y conversión. Modernizo sitios obsoletos sin perder tu identidad de marca.</p>
+                    <ul class="service-features">
+                        <li data-i18n="service4.f1">Auditoria UX completa</li>
+                        <li data-i18n="service4.f2">Optimización de velocidad</li>
+                        <li data-i18n="service4.f3">Migración de plataforma</li>
+                        <li data-i18n="service4.f4">A/B testing de layouts</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio section" id="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag reveal" data-i18n="portfolio.tag">Portfolio</span>
+                <h2 class="section-title reveal">
+                    <span data-i18n="portfolio.title1">Proyectos que hablan</span><br>
+                    <span class="text-gradient" data-i18n="portfolio.title2">por si mismos.</span>
+                </h2>
+            </div>
+            <!-- Carousel -->
+            <div class="carousel reveal" id="carousel">
+                <div class="carousel-track" id="carousel-track">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide">
+                        <div class="slide-browser">
+                            <div class="slide-browser-bar"><span></span><span></span><span></span><div class="slide-url">bloomandco.com</div></div>
+                            <div class="slide-iframe-wrap"><iframe src="projects/bloom.html" loading="lazy" title="Bloom & Co."></iframe></div>
+                        </div>
+                        <div class="slide-info">
+                            <div class="project-tags"><span>Shopify</span><span>Liquid</span><span>UX/UI</span></div>
+                            <h3 class="project-title">Bloom & Co.</h3>
+                            <p class="project-desc" data-i18n="project1.desc">E-commerce premium de cosmética natural. +180% ventas en 3 meses.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide">
+                        <div class="slide-browser">
+                            <div class="slide-browser-bar"><span></span><span></span><span></span><div class="slide-url">app.fittrackpro.io</div></div>
+                            <div class="slide-iframe-wrap"><iframe src="projects/fittrack.html" loading="lazy" title="FitTrack Pro"></iframe></div>
+                        </div>
+                        <div class="slide-info">
+                            <div class="project-tags"><span>React</span><span>Node.js</span><span>MongoDB</span></div>
+                            <h3 class="project-title">FitTrack Pro</h3>
+                            <p class="project-desc" data-i18n="project2.desc">Dashboard SaaS para gimnasios. 12k+ usuarios activos.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide">
+                        <div class="slide-browser">
+                            <div class="slide-browser-bar"><span></span><span></span><span></span><div class="slide-url">nexusarquitectura.com</div></div>
+                            <div class="slide-iframe-wrap"><iframe src="projects/nexus.html" loading="lazy" title="Nexus Arquitectura"></iframe></div>
+                        </div>
+                        <div class="slide-info">
+                            <div class="project-tags"><span>Next.js</span><span>Tailwind</span><span>Framer</span></div>
+                            <h3 class="project-title">Nexus Arquitectura</h3>
+                            <p class="project-desc" data-i18n="project3.desc">Web corporativa de lujo. +240% tráfico orgánico.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide">
+                        <div class="slide-browser">
+                            <div class="slide-browser-bar"><span></span><span></span><span></span><div class="slide-url">maisonduthe.fr</div></div>
+                            <div class="slide-iframe-wrap"><iframe src="projects/maison.html" loading="lazy" title="Maison du Thé"></iframe></div>
+                        </div>
+                        <div class="slide-info">
+                            <div class="project-tags"><span>WooCommerce</span><span>PHP</span><span>Custom</span></div>
+                            <h3 class="project-title">Maison du Thé</h3>
+                            <p class="project-desc" data-i18n="project4.desc">E-commerce artesanal de tés. +320% conversión.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 5 -->
+                    <div class="carousel-slide">
+                        <div class="slide-browser">
+                            <div class="slide-browser-bar"><span></span><span></span><span></span><div class="slide-url">taskflow.app</div></div>
+                            <div class="slide-iframe-wrap"><iframe src="projects/taskflow.html" loading="lazy" title="TaskFlow"></iframe></div>
+                        </div>
+                        <div class="slide-info">
+                            <div class="project-tags"><span>React</span><span>Firebase</span><span>Stripe</span></div>
+                            <h3 class="project-title">TaskFlow</h3>
+                            <p class="project-desc" data-i18n="project5.desc">App de gestión de proyectos. 5k+ equipos remotos.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 6 -->
+                    <div class="carousel-slide">
+                        <div class="slide-browser">
+                            <div class="slide-browser-bar"><span></span><span></span><span></span><div class="slide-url">vortexstudios.co</div></div>
+                            <div class="slide-iframe-wrap"><iframe src="projects/vortex.html" loading="lazy" title="Vortex Studios"></iframe></div>
+                        </div>
+                        <div class="slide-info">
+                            <div class="project-tags"><span>Next.js</span><span>GSAP</span><span>Three.js</span></div>
+                            <h3 class="project-title">Vortex Studios</h3>
+                            <p class="project-desc" data-i18n="project6.desc">Agencia creativa. Premiada en Awwwards SOTD.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Nav arrows -->
+                <button class="carousel-btn carousel-btn--prev" id="carousel-prev" data-i18n-aria="js.carousel_prev" aria-label="Anterior">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button class="carousel-btn carousel-btn--next" id="carousel-next" data-i18n-aria="js.carousel_next" aria-label="Siguiente">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+                <!-- Dots -->
+                <div class="carousel-dots" id="carousel-dots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="tech section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag reveal" data-i18n="tech.tag">Stack tecnologico</span>
+                <h2 class="section-title reveal">
+                    <span data-i18n="tech.title1">Herramientas que domino</span><br>
+                    <span class="text-gradient" data-i18n="tech.title2">para crear lo mejor.</span>
+                </h2>
+            </div>
+            <div class="tech-marquee reveal">
+                <div class="tech-track">
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#61DAFB" d="M12 10.11c1.03 0 1.87.84 1.87 1.89 0 1-.84 1.85-1.87 1.85S10.13 13 10.13 12c0-1.05.84-1.89 1.87-1.89M7.37 20c.63.38 2.01-.2 3.6-1.7-.52-.59-1.03-1.23-1.51-1.9a22.7 22.7 0 01-2.4-.36c-.51 2.14-.32 3.61.31 3.96m.71-5.74l-.29-.51c-.11.29-.22.58-.29.86.27.06.57.11.88.16l-.3-.51m6.54-.76l.81-1.5-.81-1.5c-.3-.53-.62-1-.91-1.47C13.17 9 12.6 9 12 9c-.6 0-1.17 0-1.71.03-.29.47-.61.94-.91 1.47L8.57 12l.81 1.5c.3.53.62 1 .91 1.47.54.03 1.11.03 1.71.03.6 0 1.17 0 1.71-.03.29-.47.61-.94.91-1.47M12 6.78c-.19.22-.39.45-.59.72h1.18c-.2-.27-.4-.5-.59-.72m0 10.44c.19-.22.39-.45.59-.72h-1.18c.2.27.4.5.59.72M16.62 4c-.62-.38-2 .2-3.59 1.7.52.59 1.03 1.23 1.51 1.9.82.08 1.63.2 2.4.36.51-2.14.32-3.61-.32-3.96m-.7 5.74l.29.51c.11-.29.22-.58.29-.86-.27-.06-.57-.11-.88-.16l.3.51m1.45-7.05c1.47.84 1.63 3.05 1.01 5.63 2.54.75 4.37 1.99 4.37 3.68 0 1.69-1.83 2.93-4.37 3.68.62 2.58.46 4.79-1.01 5.63-1.46.84-3.45-.12-5.37-1.95-1.92 1.83-3.91 2.79-5.38 1.95-1.46-.84-1.62-3.05-1-5.63-2.54-.75-4.37-1.99-4.37-3.68 0-1.69 1.83-2.93 4.37-3.68-.62-2.58-.46-4.79 1-5.63 1.47-.84 3.46.12 5.38 1.95 1.92-1.83 3.91-2.79 5.37-1.95M17.08 12c.34.75.64 1.5.89 2.26 2.1-.63 3.28-1.53 3.28-2.26 0-.73-1.18-1.63-3.28-2.26-.25.76-.55 1.51-.89 2.26M6.92 12c-.34-.75-.64-1.5-.89-2.26-2.1.63-3.28 1.53-3.28 2.26 0 .73 1.18 1.63 3.28 2.26.25-.76.55-1.51.89-2.26m9 2.26l-.3.51c.31-.05.61-.1.88-.16-.07-.28-.18-.57-.29-.86l-.29.51m-9.82 1.7c.54 2.14.32 3.61-.31 3.96-.63.38-2.01-.2-3.6-1.7.52-.59 1.03-1.23 1.51-1.9.82-.08 1.63-.2 2.4-.36m9.82-1.7c-.27.06-.57.11-.88.16l.3.51.29.51c.11-.29.22-.58.29-.86"/></svg>
+                        React
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#fff" d="M11.572 0c-.176 0-.31.001-.358.007a19.76 19.76 0 01-.364.033C7.443.346 4.25 2.185 2.228 5.012a11.875 11.875 0 00-2.119 5.243c-.096.659-.108.854-.108 1.747s.012 1.089.108 1.748c.652 4.506 3.86 8.292 8.209 9.695.779.25 1.6.422 2.534.525.363.04 1.935.04 2.299 0 1.611-.178 2.977-.577 4.323-1.264.207-.106.247-.134.219-.158-.02-.013-.9-1.193-1.955-2.62l-1.919-2.592-2.404-3.558a338.739 338.739 0 00-2.422-3.556c-.009-.002-.018 1.579-.023 3.51-.007 3.38-.01 3.515-.052 3.595a.426.426 0 01-.206.214c-.075.037-.14.044-.495.044H7.81l-.108-.068a.438.438 0 01-.157-.171l-.05-.106.006-4.703.007-4.705.072-.092a.645.645 0 01.174-.143c.096-.047.134-.051.54-.051.478 0 .558.018.682.154.035.038 1.337 1.999 2.895 4.361a10760.433 10760.433 0 004.735 7.17l1.9 2.878.096-.063a12.317 12.317 0 002.466-2.163 11.944 11.944 0 002.824-6.134c.096-.66.108-.854.108-1.748 0-.893-.012-1.088-.108-1.747-.652-4.506-3.859-8.292-8.208-9.695a12.597 12.597 0 00-2.499-.523A33.119 33.119 0 0011.573 0zm4.069 7.217c.347 0 .408.005.486.047a.473.473 0 01.237.277c.018.06.023 1.365.018 4.304l-.006 4.218-.744-1.14-.746-1.14v-3.066c0-1.982.01-3.097.023-3.15a.478.478 0 01.233-.296c.096-.05.13-.054.5-.054z"/></svg>
+                        Next.js
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#3178C6" d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 011.306.34v2.458a3.95 3.95 0 00-.643-.361 5.093 5.093 0 00-.717-.26 5.453 5.453 0 00-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 00-.623.242c-.17.104-.3.229-.393.374a.888.888 0 00-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.42.276.69.394.566.232.886.338c.462.152.872.324 1.228.513.356.19.664.408.92.655.256.247.448.531.576.852.128.32.192.682.192 1.085 0 .54-.1 1.005-.3 1.393-.2.388-.474.707-.822.959-.349.252-.758.433-1.228.545-.47.112-.975.167-1.514.167-.66 0-1.288-.06-1.884-.179a6.87 6.87 0 01-1.592-.54v-2.667a5.24 5.24 0 001.69.845c.33.103.659.155.99.155.325 0 .593-.035.806-.105a1.5 1.5 0 00.498-.273.896.896 0 00.258-.377.87.87 0 00-.047-.604.969.969 0 00-.373-.413 4.2 4.2 0 00-.615-.353 14.744 14.744 0 00-.855-.34c-.449-.16-.85-.341-1.203-.543a4.22 4.22 0 01-.894-.675 2.695 2.695 0 01-.554-.884c-.129-.317-.193-.674-.193-1.072 0-.52.107-.975.32-1.365.214-.39.505-.716.872-.98.367-.263.793-.457 1.28-.582a6.18 6.18 0 011.576-.187zM9 9.934h4.532v1.866H11.5v8.434H9.5V11.8H7.468V9.934z"/></svg>
+                        TypeScript
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#38B2AC" d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/></svg>
+                        Tailwind CSS
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#339933" d="M11.998 24c-.321 0-.641-.084-.922-.247l-2.936-1.737c-.438-.245-.224-.332-.08-.383.585-.203.703-.25 1.328-.604.065-.037.151-.023.218.017l2.256 1.339a.29.29 0 00.272 0l8.795-5.076a.277.277 0 00.134-.238V6.921a.28.28 0 00-.137-.242l-8.791-5.072a.278.278 0 00-.271 0L3.075 6.68a.28.28 0 00-.138.24v10.15a.27.27 0 00.138.236l2.409 1.392c1.307.654 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.112.255.253v10.021c0 1.745-.95 2.745-2.604 2.745-.508 0-.909 0-2.026-.551L2.28 18.675A1.857 1.857 0 011.36 17.07V6.921c0-.681.364-1.318.961-1.654l8.795-5.082a1.93 1.93 0 011.883 0l8.795 5.082c.597.336.96.973.96 1.654v10.15a1.86 1.86 0 01-.96 1.654l-8.795 5.082a1.88 1.88 0 01-.922.247"/></svg>
+                        Node.js
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#F7DF1E" d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.405-.585-.585-.765-.63-.675-1.47-1.02-2.834-.975l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.275-.81 3.51.6 4.44 1.395.93 3.435 1.14 3.69 2.01.24 1.05-.735 1.38-1.665 1.26-.69-.165-1.065-.585-1.485-1.065l-1.83 1.05c.21.48.45.69.81 1.11 1.74 1.74 6.09 1.65 6.87-1.005.03-.09.24-.705.045-1.65zM14.054 12h-2.25c0 1.77-.015 3.525-.015 5.295 0 1.125.06 2.16-.12 2.475-.285.585-1.005.51-1.335.39-.345-.165-.525-.39-.735-.69-.06-.09-.105-.165-.165-.285l-1.83 1.125c.3.63.735 1.17 1.275 1.515.765.48 1.785.6 2.865.36 .72-.18 1.335-.585 1.65-1.215.48-.96.375-2.13.375-3.435.015-1.83 0-3.66 0-5.52z"/></svg>
+                        JavaScript
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#06B6D4" d="M18.5 9.51a4.22 4.22 0 01-1.91-1.34A5.77 5.77 0 0012 6a4.72 4.72 0 00-5 4h-.5A3.5 3.5 0 003 13.5 3.5 3.5 0 006.5 17h12a3.5 3.5 0 000-7c0-.11 0-.21-.01-.32z" opacity=".4"/><path fill="#764ABC" d="M16.5 9.4l-5.5 5.5-2-2" stroke="#764ABC" stroke-width="2" fill="none"/></svg>
+                        MongoDB
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#FF6C37" d="M10.833 5.138L8.5 3.362 7.278 4.39l2.333 1.776zm-4.666.028L8.5 6.942l1.222-1.028-2.333-1.776zM12 2L1 9l4 3V22h14V12l4-3L12 2zm0 2.236L19.09 9 12 13.764 4.91 9 12 4.236zM17 20H7V13l5 3.764L17 13v7z" opacity=".9"/></svg>
+                        Figma
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#47A248" d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24c.069-.385.225-1.028.49-1.72.414-.854 1.286-1.55 1.286-1.55 2.187-1.647 3.853-4.052 3.507-11.175"/></svg>
+                        MongoDB
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#E34F26" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.076-.757.076-.771.076-.756H6.882L7.39 12h8.239l-.36 3.903-3.29.936-3.233-.924-.203-2.381h-2.48l.39 4.46L11.979 19.5l5.528-1.559.756-8.191H8.531z"/></svg>
+                        HTML5/CSS3
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#0DB7ED" d="M4.82 17.09c-.37 0-.67-.3-.67-.67 0-.37.3-.67.67-.67.37 0 .67.3.67.67 0 .37-.3.67-.67.67m3.61 0c-.37 0-.67-.3-.67-.67 0-.37.3-.67.67-.67.37 0 .67.3.67.67 0 .37-.3.67-.67.67m3.61 0c-.37 0-.67-.3-.67-.67 0-.37.3-.67.67-.67.37 0 .67.3.67.67 0 .37-.3.67-.67.67M24 13.77c0-1.8-1.59-2.76-3.29-3.21.18-.69.26-1.42.21-2.17-.15-2.2-1.65-3.27-3.55-3.27-1.13 0-2.27.42-3.37 1.06a12.86 12.86 0 00-2 1.55 12.86 12.86 0 00-2-1.55C8.9 5.54 7.76 5.12 6.63 5.12c-1.9 0-3.4 1.07-3.55 3.27-.05.75.03 1.48.21 2.17C1.59 11.01 0 11.97 0 13.77c0 1.71 1.45 2.96 3.87 3.53.37 1.3 1.68 2.26 3.24 2.26 1.13 0 2.13-.49 2.78-1.26.07.26.11.53.11.81h4c0-.28.04-.55.11-.81.65.77 1.65 1.26 2.78 1.26 1.56 0 2.87-.96 3.24-2.26 2.42-.57 3.87-1.82 3.87-3.53" opacity=".6"/></svg>
+                        Docker
+                    </div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#61DAFB" d="M12 10.11c1.03 0 1.87.84 1.87 1.89 0 1-.84 1.85-1.87 1.85S10.13 13 10.13 12c0-1.05.84-1.89 1.87-1.89M7.37 20c.63.38 2.01-.2 3.6-1.7-.52-.59-1.03-1.23-1.51-1.9a22.7 22.7 0 01-2.4-.36c-.51 2.14-.32 3.61.31 3.96m.71-5.74l-.29-.51c-.11.29-.22.58-.29.86.27.06.57.11.88.16l-.3-.51m6.54-.76l.81-1.5-.81-1.5c-.3-.53-.62-1-.91-1.47C13.17 9 12.6 9 12 9c-.6 0-1.17 0-1.71.03-.29.47-.61.94-.91 1.47L8.57 12l.81 1.5c.3.53.62 1 .91 1.47.54.03 1.11.03 1.71.03.6 0 1.17 0 1.71-.03.29-.47.61-.94.91-1.47M12 6.78c-.19.22-.39.45-.59.72h1.18c-.2-.27-.4-.5-.59-.72m0 10.44c.19-.22.39-.45.59-.72h-1.18c.2.27.4.5.59.72M16.62 4c-.62-.38-2 .2-3.59 1.7.52.59 1.03 1.23 1.51 1.9.82.08 1.63.2 2.4.36.51-2.14.32-3.61-.32-3.96m-.7 5.74l.29.51c.11-.29.22-.58.29-.86-.27-.06-.57-.11-.88-.16l.3.51m1.45-7.05c1.47.84 1.63 3.05 1.01 5.63 2.54.75 4.37 1.99 4.37 3.68 0 1.69-1.83 2.93-4.37 3.68.62 2.58.46 4.79-1.01 5.63-1.46.84-3.45-.12-5.37-1.95-1.92 1.83-3.91 2.79-5.38 1.95-1.46-.84-1.62-3.05-1-5.63-2.54-.75-4.37-1.99-4.37-3.68 0-1.69 1.83-2.93 4.37-3.68-.62-2.58-.46-4.79 1-5.63 1.47-.84 3.46.12 5.38 1.95 1.92-1.83 3.91-2.79 5.37-1.95M17.08 12c.34.75.64 1.5.89 2.26 2.1-.63 3.28-1.53 3.28-2.26 0-.73-1.18-1.63-3.28-2.26-.25.76-.55 1.51-.89 2.26M6.92 12c-.34-.75-.64-1.5-.89-2.26-2.1.63-3.28 1.53-3.28 2.26 0 .73 1.18 1.63 3.28 2.26.25-.76.55-1.51.89-2.26m9 2.26l-.3.51c.31-.05.61-.1.88-.16-.07-.28-.18-.57-.29-.86l-.29.51m-9.82 1.7c.54 2.14.32 3.61-.31 3.96-.63.38-2.01-.2-3.6-1.7.52-.59 1.03-1.23 1.51-1.9.82-.08 1.63-.2 2.4-.36m9.82-1.7c-.27.06-.57.11-.88.16l.3.51.29.51c.11-.29.22-.58.29-.86"/></svg>
+                        React
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#fff" d="M11.572 0c-.176 0-.31.001-.358.007a19.76 19.76 0 01-.364.033C7.443.346 4.25 2.185 2.228 5.012a11.875 11.875 0 00-2.119 5.243c-.096.659-.108.854-.108 1.747s.012 1.089.108 1.748c.652 4.506 3.86 8.292 8.209 9.695.779.25 1.6.422 2.534.525.363.04 1.935.04 2.299 0 1.611-.178 2.977-.577 4.323-1.264.207-.106.247-.134.219-.158-.02-.013-.9-1.193-1.955-2.62l-1.919-2.592-2.404-3.558a338.739 338.739 0 00-2.422-3.556c-.009-.002-.018 1.579-.023 3.51-.007 3.38-.01 3.515-.052 3.595a.426.426 0 01-.206.214c-.075.037-.14.044-.495.044H7.81l-.108-.068a.438.438 0 01-.157-.171l-.05-.106.006-4.703.007-4.705.072-.092a.645.645 0 01.174-.143c.096-.047.134-.051.54-.051.478 0 .558.018.682.154.035.038 1.337 1.999 2.895 4.361a10760.433 10760.433 0 004.735 7.17l1.9 2.878.096-.063a12.317 12.317 0 002.466-2.163 11.944 11.944 0 002.824-6.134c.096-.66.108-.854.108-1.748 0-.893-.012-1.088-.108-1.747-.652-4.506-3.859-8.292-8.208-9.695a12.597 12.597 0 00-2.499-.523A33.119 33.119 0 0011.573 0zm4.069 7.217c.347 0 .408.005.486.047a.473.473 0 01.237.277c.018.06.023 1.365.018 4.304l-.006 4.218-.744-1.14-.746-1.14v-3.066c0-1.982.01-3.097.023-3.15a.478.478 0 01.233-.296c.096-.05.13-.054.5-.054z"/></svg>
+                        Next.js
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#3178C6" d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 011.306.34v2.458a3.95 3.95 0 00-.643-.361 5.093 5.093 0 00-.717-.26 5.453 5.453 0 00-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 00-.623.242c-.17.104-.3.229-.393.374a.888.888 0 00-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.42.276.69.394.566.232.886.338c.462.152.872.324 1.228.513.356.19.664.408.92.655.256.247.448.531.576.852.128.32.192.682.192 1.085 0 .54-.1 1.005-.3 1.393-.2.388-.474.707-.822.959-.349.252-.758.433-1.228.545-.47.112-.975.167-1.514.167-.66 0-1.288-.06-1.884-.179a6.87 6.87 0 01-1.592-.54v-2.667a5.24 5.24 0 001.69.845c.33.103.659.155.99.155.325 0 .593-.035.806-.105a1.5 1.5 0 00.498-.273.896.896 0 00.258-.377.87.87 0 00-.047-.604.969.969 0 00-.373-.413 4.2 4.2 0 00-.615-.353 14.744 14.744 0 00-.855-.34c-.449-.16-.85-.341-1.203-.543a4.22 4.22 0 01-.894-.675 2.695 2.695 0 01-.554-.884c-.129-.317-.193-.674-.193-1.072 0-.52.107-.975.32-1.365.214-.39.505-.716.872-.98.367-.263.793-.457 1.28-.582a6.18 6.18 0 011.576-.187zM9 9.934h4.532v1.866H11.5v8.434H9.5V11.8H7.468V9.934z"/></svg>
+                        TypeScript
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#38B2AC" d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/></svg>
+                        Tailwind CSS
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#339933" d="M11.998 24c-.321 0-.641-.084-.922-.247l-2.936-1.737c-.438-.245-.224-.332-.08-.383.585-.203.703-.25 1.328-.604.065-.037.151-.023.218.017l2.256 1.339a.29.29 0 00.272 0l8.795-5.076a.277.277 0 00.134-.238V6.921a.28.28 0 00-.137-.242l-8.791-5.072a.278.278 0 00-.271 0L3.075 6.68a.28.28 0 00-.138.24v10.15a.27.27 0 00.138.236l2.409 1.392c1.307.654 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.112.255.253v10.021c0 1.745-.95 2.745-2.604 2.745-.508 0-.909 0-2.026-.551L2.28 18.675A1.857 1.857 0 011.36 17.07V6.921c0-.681.364-1.318.961-1.654l8.795-5.082a1.93 1.93 0 011.883 0l8.795 5.082c.597.336.96.973.96 1.654v10.15a1.86 1.86 0 01-.96 1.654l-8.795 5.082a1.88 1.88 0 01-.922.247"/></svg>
+                        Node.js
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#F7DF1E" d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.405-.585-.585-.765-.63-.675-1.47-1.02-2.834-.975l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.275-.81 3.51.6 4.44 1.395.93 3.435 1.14 3.69 2.01.24 1.05-.735 1.38-1.665 1.26-.69-.165-1.065-.585-1.485-1.065l-1.83 1.05c.21.48.45.69.81 1.11 1.74 1.74 6.09 1.65 6.87-1.005.03-.09.24-.705.045-1.65zM14.054 12h-2.25c0 1.77-.015 3.525-.015 5.295 0 1.125.06 2.16-.12 2.475-.285.585-1.005.51-1.335.39-.345-.165-.525-.39-.735-.69-.06-.09-.105-.165-.165-.285l-1.83 1.125c.3.63.735 1.17 1.275 1.515.765.48 1.785.6 2.865.36.72-.18 1.335-.585 1.65-1.215.48-.96.375-2.13.375-3.435.015-1.83 0-3.66 0-5.52z"/></svg>
+                        JavaScript
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#E34F26" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.076-.757.076-.771.076-.756H6.882L7.39 12h8.239l-.36 3.903-3.29.936-3.233-.924-.203-2.381h-2.48l.39 4.46L11.979 19.5l5.528-1.559.756-8.191H8.531z"/></svg>
+                        HTML5/CSS3
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#47A248" d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24c.069-.385.225-1.028.49-1.72.414-.854 1.286-1.55 1.286-1.55 2.187-1.647 3.853-4.052 3.507-11.175"/></svg>
+                        MongoDB
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#06B6D4" d="M18.5 9.51a4.22 4.22 0 01-1.91-1.34A5.77 5.77 0 0012 6a4.72 4.72 0 00-5 4h-.5A3.5 3.5 0 003 13.5 3.5 3.5 0 006.5 17h12a3.5 3.5 0 000-7c0-.11 0-.21-.01-.32z" opacity=".4"/><path fill="#764ABC" d="M16.5 9.4l-5.5 5.5-2-2" stroke="#764ABC" stroke-width="2" fill="none"/></svg>
+                        Figma
+                    </div>
+                    <div class="tech-item">
+                        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#0DB7ED" d="M4.82 17.09c-.37 0-.67-.3-.67-.67 0-.37.3-.67.67-.67.37 0 .67.3.67.67 0 .37-.3.67-.67.67m3.61 0c-.37 0-.67-.3-.67-.67 0-.37.3-.67.67-.67.37 0 .67.3.67.67 0 .37-.3.67-.67.67m3.61 0c-.37 0-.67-.3-.67-.67 0-.37.3-.67.67-.67.37 0 .67.3.67.67 0 .37-.3.67-.67.67"/></svg>
+                        Docker
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials section" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag reveal" data-i18n="testimonials.tag">Testimonios</span>
+                <h2 class="section-title reveal">
+                    <span data-i18n="testimonials.title1">Lo que dicen</span><br>
+                    <span class="text-gradient" data-i18n="testimonials.title2">mis clientes.</span>
+                </h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="testimonial-text" data-i18n="testimonial1.text">"Valentina transformó completamente nuestra tienda online. Las ventas se dispararon desde el primer mes. Su atención al detalle y capacidad para entender nuestras necesidades fue impresionante."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);">MC</div>
+                        <div>
+                            <strong>Maria Castro</strong>
+                            <span>CEO, Bloom & Co.</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-platform">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        Fiverr
+                    </div>
+                </div>
+
+                <div class="testimonial-card testimonial-card--featured reveal">
+                    <div class="testimonial-stars">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="testimonial-text" data-i18n="testimonial2.text">"Working with Valentina was the best decision for our startup. She built our entire SaaS platform from scratch, and the quality exceeded all expectations. Highly professional and incredibly talented."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);">JR</div>
+                        <div>
+                            <strong>James Rodriguez</strong>
+                            <span>Founder, FitTrack Pro</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-platform">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                        Upwork
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="testimonial-text" data-i18n="testimonial3.text">"Nos rediseño la web del estudio y el resultado fue espectacular. Capturó perfectamente la esencia de nuestra marca. El tráfico orgánico se triplicó en dos meses."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">AL</div>
+                        <div>
+                            <strong>Andres Lopez</strong>
+                            <span>Director, Nexus Arquitectura</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-platform">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                        <span data-i18n="testimonial3.platform">Referencia directa</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="testimonial-text" data-i18n="testimonial4.text">"Profesional, creativa y super responsable. Entregó nuestro e-commerce antes del plazo y con funcionalidades extra que ni habíamos pensado. Sin duda volveremos a trabajar juntos."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">
+                            <span style="color: #333;">SP</span>
+                        </div>
+                        <div>
+                            <strong>Sophie Petit</strong>
+                            <span data-i18n="testimonial4.role">Fundadora, Maison du The</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-platform">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        Fiverr
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Process Section -->
+    <section class="process section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag reveal" data-i18n="process.tag">Proceso</span>
+                <h2 class="section-title reveal">
+                    <span data-i18n="process.title1">Asi trabajamos</span><br>
+                    <span class="text-gradient" data-i18n="process.title2">juntos.</span>
+                </h2>
+            </div>
+            <div class="process-timeline">
+                <div class="process-step reveal">
+                    <div class="process-step-number">01</div>
+                    <div class="process-step-content">
+                        <h3 data-i18n="process1.title">Descubrimiento</h3>
+                        <p data-i18n="process1.desc">Hablamos sobre tu proyecto, objetivos y visión. Entiendo tu negocio para crear la solución perfecta.</p>
+                    </div>
+                </div>
+                <div class="process-step reveal">
+                    <div class="process-step-number">02</div>
+                    <div class="process-step-content">
+                        <h3 data-i18n="process2.title">Propuesta & Diseño</h3>
+                        <p data-i18n="process2.desc">Te presento un plan detallado con wireframes y mockups. Iteramos hasta que estes 100% conforme.</p>
+                    </div>
+                </div>
+                <div class="process-step reveal">
+                    <div class="process-step-number">03</div>
+                    <div class="process-step-content">
+                        <h3 data-i18n="process3.title">Desarrollo</h3>
+                        <p data-i18n="process3.desc">Codifico tu proyecto con las mejores practicas. Te mantengo actualizado con demos en cada etapa.</p>
+                    </div>
+                </div>
+                <div class="process-step reveal">
+                    <div class="process-step-number">04</div>
+                    <div class="process-step-content">
+                        <h3 data-i18n="process4.title">Lanzamiento & Soporte</h3>
+                        <p data-i18n="process4.desc">Deploy, testing final y entrega. Incluyo soporte post-lanzamiento para asegurar que todo funcione perfecto.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-tag reveal" data-i18n="contact.tag">Contacto</span>
+                    <h2 class="section-title reveal">
+                        <span data-i18n="contact.title1">Tienes un proyecto?</span><br>
+                        <span class="text-gradient" data-i18n="contact.title2">Hagamoslo realidad.</span>
+                    </h2>
+                    <p class="contact-text reveal" data-i18n="contact.text">
+                        Cuentame sobre tu proyecto y te respondo en menos de 24 horas
+                        con una propuesta personalizada. Sin compromisos.
+                    </p>
+                    <div class="contact-links reveal">
+                        <a href="#" class="contact-link">
+                            <div class="contact-link-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <div>
+                                <strong>Email</strong>
+                                <span>hola@valentina.dev</span>
+                            </div>
+                        </a>
+                        <a href="#" class="contact-link">
+                            <div class="contact-link-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                            </div>
+                            <div>
+                                <strong>LinkedIn</strong>
+                                <span>/in/valentina-dev</span>
+                            </div>
+                        </a>
+                        <a href="#" class="contact-link">
+                            <div class="contact-link-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+                            </div>
+                            <div>
+                                <strong>GitHub</strong>
+                                <span>@valentina-dev</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <form class="contact-form reveal" id="contact-form">
+                    <div class="form-group">
+                        <label for="name" data-i18n="contact.label_name">Nombre</label>
+                        <input type="text" id="name" name="name" data-i18n-placeholder="contact.placeholder_name" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" data-i18n="contact.label_email">Email</label>
+                        <input type="email" id="email" name="email" data-i18n-placeholder="contact.placeholder_email" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project" data-i18n="contact.label_project">Tipo de proyecto</label>
+                        <select id="project" name="project">
+                            <option value="" data-i18n="contact.option_default">Selecciona una opción</option>
+                            <option value="web" data-i18n="contact.option_web">Sitio Web</option>
+                            <option value="ecommerce" data-i18n="contact.option_ecommerce">E-commerce</option>
+                            <option value="app" data-i18n="contact.option_app">Aplicación Web</option>
+                            <option value="redesign" data-i18n="contact.option_redesign">Rediseño</option>
+                            <option value="other" data-i18n="contact.option_other">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" data-i18n="contact.label_message">Cuentame sobre tu proyecto</label>
+                        <textarea id="message" name="message" rows="4" data-i18n-placeholder="contact.placeholder_message" placeholder="Describe brevemente lo que necesitas..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full">
+                        <span data-i18n="contact.submit">Enviar mensaje</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#hero" class="footer-logo">&lt;V/&gt;</a>
+                    <p data-i18n="footer.tagline">Creando experiencias digitales que importan.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#about" data-i18n="footer.about">Sobre mi</a>
+                    <a href="#services" data-i18n="footer.services">Servicios</a>
+                    <a href="#portfolio" data-i18n="footer.portfolio">Portfolio</a>
+                    <a href="#contact" data-i18n="footer.contact">Contacto</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.rights">&copy; 2026 Valentina Dev. Todos los derechos reservados.</p>
+                <p data-i18n="footer.made">Hecho con <span style="color: #a78bfa;">código</span> y mucho café.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

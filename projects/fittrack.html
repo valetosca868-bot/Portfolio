@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitTrack Dashboard</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+  background: #1a1a2e;
+  color: #e0e0f0;
+  display: flex;
+  height: 100vh;
+}
+.sidebar {
+  width: 68px;
+  background: #12122a;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border-right: 1px solid #2a2a4a;
+}
+.sidebar-logo {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #7b2ff7, #c471f5);
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sidebar-logo::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid white;
+  border-radius: 3px;
+  border-top: none;
+  border-right: none;
+  transform: rotate(-45deg);
+  margin-top: -4px;
+}
+.sidebar-item {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+.sidebar-item.active {
+  background: rgba(123, 47, 247, 0.2);
+}
+.sidebar-item.active::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  width: 3px;
+  height: 20px;
+  background: #7b2ff7;
+  border-radius: 0 2px 2px 0;
+}
+.s-icon {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #5a5a7a;
+  border-radius: 4px;
+}
+.sidebar-item.active .s-icon { border-color: #9b6ff7; }
+.s-icon.circle { border-radius: 50%; }
+.s-icon.bars {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 14px;
+}
+.s-icon.bars::before, .s-icon.bars::after {
+  content: '';
+  height: 2px;
+  background: #5a5a7a;
+  border-radius: 1px;
+}
+.s-icon.bars::before { width: 18px; }
+.s-icon.bars::after { width: 12px; }
+.s-bar-mid {
+  height: 2px;
+  width: 15px;
+  background: #5a5a7a;
+  border-radius: 1px;
+}
+.sidebar-item.active .s-icon.bars::before,
+.sidebar-item.active .s-icon.bars::after,
+.sidebar-item.active .s-bar-mid { background: #9b6ff7; }
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 30px;
+  border-bottom: 1px solid #2a2a4a;
+}
+.topbar-left h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #f0f0ff;
+}
+.topbar-left span {
+  font-size: 12px;
+  color: #6a6a8a;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.search-box {
+  background: #22223a;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  padding: 8px 16px;
+  color: #6a6a8a;
+  font-size: 13px;
+  width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.search-dot {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #5a5a7a;
+  border-radius: 50%;
+}
+.notif {
+  width: 36px;
+  height: 36px;
+  background: #22223a;
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.notif::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #f44;
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  right: 8px;
+}
+.notif-bell {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #6a6a8a;
+  border-radius: 50% 50% 0 0;
+  border-bottom: none;
+  position: relative;
+}
+.notif-bell::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: -2px;
+  width: 18px;
+  height: 2px;
+  background: #6a6a8a;
+  border-radius: 1px;
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7b2ff7, #c471f5);
+}
+
+.content {
+  flex: 1;
+  padding: 24px 30px;
+  overflow: hidden;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: #22223a;
+  border-radius: 14px;
+  padding: 20px;
+  border: 1px solid #2a2a4a;
+}
+.stat-label {
+  font-size: 12px;
+  color: #6a6a8a;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #f0f0ff;
+  margin-bottom: 6px;
+}
+.stat-card:nth-child(1) .stat-value { color: #7b2ff7; }
+.stat-card:nth-child(2) .stat-value { color: #00d4aa; }
+.stat-card:nth-child(3) .stat-value { color: #f7a02f; }
+.stat-change {
+  font-size: 12px;
+  color: #00d4aa;
+}
+.stat-change.down { color: #f44; }
+
+.bottom-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+.chart-card {
+  background: #22223a;
+  border-radius: 14px;
+  padding: 20px;
+  border: 1px solid #2a2a4a;
+}
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.chart-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.chart-period {
+  font-size: 11px;
+  color: #6a6a8a;
+  background: #1a1a2e;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 140px;
+  padding-top: 10px;
+}
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  justify-content: flex-end;
+}
+.bar {
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #7b2ff7, #5a1fd0);
+  min-height: 8px;
+}
+.bar-label {
+  font-size: 10px;
+  color: #5a5a7a;
+}
+.bar-1 { height: 55%; }
+.bar-2 { height: 75%; }
+.bar-3 { height: 45%; }
+.bar-4 { height: 90%; background: linear-gradient(180deg, #c471f5, #7b2ff7); }
+.bar-5 { height: 60%; }
+.bar-6 { height: 80%; }
+.bar-7 { height: 50%; }
+
+.table-card {
+  background: #22223a;
+  border-radius: 14px;
+  padding: 20px;
+  border: 1px solid #2a2a4a;
+}
+.table-header {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.table-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #2a2a4a;
+  gap: 12px;
+}
+.table-row:last-child { border-bottom: none; }
+.t-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.t-avatar.a1 { background: linear-gradient(135deg, #7b2ff7, #c471f5); }
+.t-avatar.a2 { background: linear-gradient(135deg, #00d4aa, #00a888); }
+.t-avatar.a3 { background: linear-gradient(135deg, #f7a02f, #f77f2f); }
+.t-info { flex: 1; }
+.t-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e0e0f0;
+}
+.t-detail {
+  font-size: 11px;
+  color: #5a5a7a;
+}
+.t-status {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.t-status.active {
+  background: rgba(0, 212, 170, 0.15);
+  color: #00d4aa;
+}
+.t-status.pending {
+  background: rgba(247, 160, 47, 0.15);
+  color: #f7a02f;
+}
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo"></div>
+    <div class="sidebar-item active">
+      <div class="s-icon bars"><div class="s-bar-mid"></div></div>
+    </div>
+    <div class="sidebar-item">
+      <div class="s-icon circle"></div>
+    </div>
+    <div class="sidebar-item">
+      <div class="s-icon"></div>
+    </div>
+    <div class="sidebar-item">
+      <div class="s-icon circle"></div>
+    </div>
+    <div class="sidebar-item">
+      <div class="s-icon"></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1>Dashboard</h1>
+        <span>Bienvenido de vuelta, Carlos</span>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <div class="search-dot"></div>
+          Buscar miembros...
+        </div>
+        <div class="notif"><div class="notif-bell"></div></div>
+        <div class="avatar"></div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Total Miembros</div>
+          <div class="stat-value">1,247</div>
+          <div class="stat-change">+12.5% vs mes anterior</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Retencion</div>
+          <div class="stat-value">89%</div>
+          <div class="stat-change">+3.2% vs mes anterior</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Ingresos Mensuales</div>
+          <div class="stat-value">$12.4k</div>
+          <div class="stat-change down">-1.8% vs mes anterior</div>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Actividad Semanal</div>
+            <div class="chart-period">Esta semana</div>
+          </div>
+          <div class="bar-chart">
+            <div class="bar-col"><div class="bar bar-1"></div><span class="bar-label">Lun</span></div>
+            <div class="bar-col"><div class="bar bar-2"></div><span class="bar-label">Mar</span></div>
+            <div class="bar-col"><div class="bar bar-3"></div><span class="bar-label">Mie</span></div>
+            <div class="bar-col"><div class="bar bar-4"></div><span class="bar-label">Jue</span></div>
+            <div class="bar-col"><div class="bar bar-5"></div><span class="bar-label">Vie</span></div>
+            <div class="bar-col"><div class="bar bar-6"></div><span class="bar-label">Sab</span></div>
+            <div class="bar-col"><div class="bar bar-7"></div><span class="bar-label">Dom</span></div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-header">Miembros Recientes</div>
+          <div class="table-row">
+            <div class="t-avatar a1"></div>
+            <div class="t-info">
+              <div class="t-name">Ana Martinez</div>
+              <div class="t-detail">Plan Premium</div>
+            </div>
+            <div class="t-status active">Activo</div>
+          </div>
+          <div class="table-row">
+            <div class="t-avatar a2"></div>
+            <div class="t-info">
+              <div class="t-name">Diego Hernandez</div>
+              <div class="t-detail">Plan Basico</div>
+            </div>
+            <div class="t-status active">Activo</div>
+          </div>
+          <div class="table-row">
+            <div class="t-avatar a3"></div>
+            <div class="t-info">
+              <div class="t-name">Sofia Reyes</div>
+              <div class="t-detail">Plan Premium</div>
+            </div>
+            <div class="t-status pending">Pendiente</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

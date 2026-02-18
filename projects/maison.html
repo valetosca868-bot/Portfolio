@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison du The</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+  background: #f5f0eb;
+  color: #2d4a3e;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 44px;
+  border-bottom: 1px solid #e0d8d0;
+}
+.logo {
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  color: #2d4a3e;
+}
+.logo strong {
+  font-weight: 600;
+  font-style: italic;
+}
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+.nav-links li a {
+  text-decoration: none;
+  color: #5a7a6e;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.cart-icon {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #2d4a3e;
+  border-radius: 3px;
+}
+.cart-icon::after {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 4px;
+  width: 10px;
+  height: 9px;
+  border: 1.5px solid #2d4a3e;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+}
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 16px;
+  height: 16px;
+  background: #2d4a3e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: #f5f0eb;
+  font-weight: 600;
+}
+
+.hero {
+  height: 300px;
+  background: linear-gradient(135deg, #c8b8a0, #a08868, #8a7050);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.1);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.08);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero-tag {
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 16px;
+}
+.hero-title {
+  font-size: 40px;
+  font-weight: 300;
+  color: white;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+}
+.hero-subtitle {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 300;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+}
+.btn-hero {
+  display: inline-block;
+  padding: 12px 32px;
+  border: 1.5px solid rgba(255,255,255,0.6);
+  color: white;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.featured {
+  padding: 36px 44px;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.section-title {
+  font-size: 22px;
+  font-weight: 300;
+  color: #2d4a3e;
+  letter-spacing: 1px;
+}
+.section-link {
+  font-size: 12px;
+  color: #8a7a6a;
+  text-decoration: none;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.tea-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.tea-card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 2px 16px rgba(100, 80, 60, 0.06);
+  border: 1px solid #ebe5dd;
+}
+.tea-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin: 0 auto 18px;
+}
+.tea-card:nth-child(1) .tea-img {
+  background: linear-gradient(135deg, #5a7a6e, #3d5a4e);
+}
+.tea-card:nth-child(2) .tea-img {
+  background: linear-gradient(135deg, #c8a882, #a08060);
+}
+.tea-card:nth-child(3) .tea-img {
+  background: linear-gradient(135deg, #8ab0a0, #6a9080);
+}
+.tea-type {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a09080;
+  margin-bottom: 8px;
+}
+.tea-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #2d4a3e;
+  margin-bottom: 6px;
+}
+.tea-desc {
+  font-size: 12px;
+  color: #8a8a7a;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.tea-price {
+  font-size: 20px;
+  font-weight: 600;
+  color: #2d4a3e;
+  margin-bottom: 16px;
+}
+.tea-price span {
+  font-size: 12px;
+  color: #a09a8a;
+  font-weight: 400;
+}
+.btn-add {
+  padding: 10px 28px;
+  background: #2d4a3e;
+  color: #f5f0eb;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.trust-bar {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  padding: 24px 44px;
+  border-top: 1px solid #e0d8d0;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.trust-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #2d4a3e;
+  opacity: 0.15;
+}
+.trust-text {
+  font-size: 11px;
+  color: #8a7a6a;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><strong>Maison</strong> du The</div>
+    <ul class="nav-links">
+      <li><a href="#">Coleccion</a></li>
+      <li><a href="#">Accesorios</a></li>
+      <li><a href="#">Sobre Nosotros</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="cart-icon">
+        <div class="cart-badge">2</div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">Temporada de invierno</div>
+      <h1 class="hero-title">Descubre nuestra<br><em>coleccion</em></h1>
+      <p class="hero-subtitle">Tes artesanales de origen unico, seleccionados con cuidado</p>
+      <a href="#" class="btn-hero">Explorar</a>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="section-header">
+      <h2 class="section-title">Tes Destacados</h2>
+      <a href="#" class="section-link">Ver catalogo &rarr;</a>
+    </div>
+    <div class="tea-grid">
+      <div class="tea-card">
+        <div class="tea-img"></div>
+        <div class="tea-type">Te negro</div>
+        <div class="tea-name">Earl Grey Imperial</div>
+        <div class="tea-desc">Notas citricas con bergamota italiana y flores de lavanda</div>
+        <div class="tea-price">$18.90 <span>/ 100g</span></div>
+        <button class="btn-add">Anadir</button>
+      </div>
+      <div class="tea-card">
+        <div class="tea-img"></div>
+        <div class="tea-type">Te oolong</div>
+        <div class="tea-name">Dragon de Jade</div>
+        <div class="tea-desc">Semifermentado con matices florales y tostados suaves</div>
+        <div class="tea-price">$24.50 <span>/ 100g</span></div>
+        <button class="btn-add">Anadir</button>
+      </div>
+      <div class="tea-card">
+        <div class="tea-img"></div>
+        <div class="tea-type">Te verde</div>
+        <div class="tea-name">Sencha Primavera</div>
+        <div class="tea-desc">Cosecha temprana japonesa con sabor fresco y vegetal</div>
+        <div class="tea-price">$21.00 <span>/ 100g</span></div>
+        <button class="btn-add">Anadir</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-bar">
+    <div class="trust-item">
+      <div class="trust-icon"></div>
+      <span class="trust-text">Envio gratuito</span>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"></div>
+      <span class="trust-text">Origen certificado</span>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"></div>
+      <span class="trust-text">Frescura garantizada</span>
+    </div>
+  </div>
+</body>
+</html>

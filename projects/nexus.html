@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS Arquitectura</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+  background: #fafaf8;
+  color: #1a1a1a;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 48px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+.nav-logo {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: white;
+}
+.nav-menu {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-menu li a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+.nav-contact {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: white;
+  text-decoration: none;
+  font-weight: 400;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 8px 20px;
+}
+
+.hero {
+  height: 520px;
+  background: linear-gradient(165deg, #2c2c2c 0%, #4a4a4a 30%, #3a3a3a 50%, #1a1a1a 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 48px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(140deg, #555 0%, #3a3a3a 40%, #222 100%);
+  clip-path: polygon(25% 0, 100% 0, 100% 100%, 0% 100%);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 60px;
+  right: 120px;
+  width: 180px;
+  height: 280px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.geo-line {
+  position: absolute;
+  width: 1px;
+  height: 200px;
+  background: rgba(255,255,255,0.06);
+  top: 80px;
+  right: 280px;
+  transform: rotate(15deg);
+}
+.geo-line2 {
+  position: absolute;
+  width: 120px;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+  bottom: 140px;
+  right: 200px;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero-tag {
+  font-size: 11px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 24px;
+  font-weight: 300;
+}
+.hero-title {
+  font-size: 80px;
+  font-weight: 200;
+  color: white;
+  letter-spacing: 20px;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.hero-subtitle {
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+.hero-line {
+  width: 60px;
+  height: 1px;
+  background: rgba(255,255,255,0.3);
+  margin-bottom: 20px;
+}
+.hero-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.8;
+  max-width: 400px;
+  font-weight: 300;
+}
+.scroll-hint {
+  position: absolute;
+  bottom: 30px;
+  left: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 2;
+}
+.scroll-line {
+  width: 40px;
+  height: 1px;
+  background: rgba(255,255,255,0.3);
+}
+.scroll-text {
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.projects {
+  padding: 40px 48px;
+}
+.projects-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.projects-title {
+  font-size: 11px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #999;
+  font-weight: 400;
+}
+.projects-count {
+  font-size: 11px;
+  color: #bbb;
+  letter-spacing: 2px;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.project-card {
+  position: relative;
+  overflow: hidden;
+}
+.project-img {
+  height: 180px;
+  border-radius: 2px;
+  margin-bottom: 14px;
+}
+.project-card:nth-child(1) .project-img {
+  background: linear-gradient(135deg, #b8b0a4, #8a8078, #6a6058);
+}
+.project-card:nth-child(2) .project-img {
+  background: linear-gradient(135deg, #a0a8b0, #707880, #505860);
+}
+.project-card:nth-child(3) .project-img {
+  background: linear-gradient(135deg, #c0b8a8, #989080, #787068);
+}
+.project-card:nth-child(4) .project-img {
+  background: linear-gradient(135deg, #909898, #687078, #485058);
+}
+.project-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.project-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1a1a1a;
+  letter-spacing: 1px;
+}
+.project-cat {
+  font-size: 11px;
+  color: #aaa;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">NEXUS</div>
+    <ul class="nav-menu">
+      <li><a href="#">Proyectos</a></li>
+      <li><a href="#">Estudio</a></li>
+      <li><a href="#">Equipo</a></li>
+    </ul>
+    <a href="#" class="nav-contact">Contacto</a>
+  </nav>
+
+  <section class="hero">
+    <div class="geo-line"></div>
+    <div class="geo-line2"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Estudio de arquitectura</div>
+      <h1 class="hero-title">NEXUS</h1>
+      <div class="hero-subtitle">Arquitectura & Diseno</div>
+      <div class="hero-line"></div>
+      <p class="hero-desc">Creamos espacios que inspiran. Cada proyecto es una oportunidad para redefinir la relacion entre forma, funcion y entorno.</p>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Explorar</span>
+    </div>
+  </section>
+
+  <section class="projects">
+    <div class="projects-header">
+      <div class="projects-title">Proyectos Seleccionados</div>
+      <div class="projects-count">01 &mdash; 04</div>
+    </div>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-img"></div>
+        <div class="project-info">
+          <div class="project-name">Casa Mirador</div>
+          <div class="project-cat">Residencial</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img"></div>
+        <div class="project-info">
+          <div class="project-name">Torre Lumina</div>
+          <div class="project-cat">Comercial</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img"></div>
+        <div class="project-info">
+          <div class="project-name">Centro Cultural Sur</div>
+          <div class="project-cat">Institucional</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img"></div>
+        <div class="project-info">
+          <div class="project-name">Parque Elevado</div>
+          <div class="project-cat">Urbanismo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
