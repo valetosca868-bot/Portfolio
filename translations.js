@@ -5,7 +5,7 @@
 const translations = {
     es: {
         // Page title
-        "page.title": "Valentina Dev | Desarrolladora Web Freelance",
+        "page.title": "Luisana Dev | Desarrolladora Web Freelance",
 
         // Nav
         "nav.about": "Sobre mi",
@@ -32,7 +32,7 @@ const translations = {
         "about.title2": "Resuelvo problemas.",
         "about.text1": "Soy una desarrolladora web con +3 años de experiencia creando sitios web y aplicaciones que ayudan a negocios a crecer en el mundo digital. Me especializo en desarrollo frontend con React y Next.js, pero tambien manejo el backend con Node.js.",
         "about.text2": "Mi enfoque va más allá del código: entiendo tus objetivos de negocio y los traduzco en soluciónes digitales que realmente funcionan. Cada pixel, cada interacción, cada linea de código tiene un propósito.",
-        "about.img_alt": "Valentina - Desarrolladora Web",
+        "about.img_alt": "Luisana - Desarrolladora Web",
         "about.h1_title": "Rápida y eficiente",
         "about.h1_desc": "Entrega puntual, siempre. Tu tiempo importa tanto como el mio.",
         "about.h2_title": "Comunicación clara",
@@ -90,8 +90,8 @@ const translations = {
         "testimonials.tag": "Testimonios",
         "testimonials.title1": "Lo que dicen",
         "testimonials.title2": "mis clientes.",
-        "testimonial1.text": "\"Valentina transformó completamente nuestra tienda online. Las ventas se dispararon desde el primer mes. Su atención al detalle y capacidad para entender nuestras necesidades fue impresionante.\"",
-        "testimonial2.text": "\"Working with Valentina was the best decision for our startup. She built our entire SaaS platform from scratch, and the quality exceeded all expectations. Highly professional and incredibly talented.\"",
+        "testimonial1.text": "\"Luisana transformó completamente nuestra tienda online. Las ventas se dispararon desde el primer mes. Su atención al detalle y capacidad para entender nuestras necesidades fue impresionante.\"",
+        "testimonial2.text": "\"Working with Luisana was the best decision for our startup. She built our entire SaaS platform from scratch, and the quality exceeded all expectations. Highly professional and incredibly talented.\"",
         "testimonial3.text": "\"Nos rediseño la web del estudio y el resultado fue espectacular. Capturó perfectamente la esencia de nuestra marca. El tráfico orgánico se triplicó en dos meses.\"",
         "testimonial4.text": "\"Profesional, creativa y super responsable. Entregó nuestro e-commerce antes del plazo y con funcionalidades extra que ni habíamos pensado. Sin duda volveremos a trabajar juntos.\"",
         "testimonial3.platform": "Referencia directa",
@@ -136,12 +136,13 @@ const translations = {
         "footer.services": "Servicios",
         "footer.portfolio": "Portfolio",
         "footer.contact": "Contacto",
-        "footer.rights": "&copy; 2026 Valentina Dev. Todos los derechos reservados.",
-        "footer.made": "Hecho con <span style=\"color: #a78bfa;\">código</span> y mucho café.",
+        "footer.rights": "&copy; 2026 Luisana Dev. Todos los derechos reservados.",
+        "footer.made": "Hecho con <span style=\"color: #a78bfa;\">código</span> y mucho RedBull.",
 
         // JS dynamic
         "js.sending": "Enviando...",
         "js.sent": "Mensaje enviado!",
+        "js.error": "Error, intenta de nuevo",
         "js.carousel_prev": "Anterior",
         "js.carousel_next": "Siguiente",
         "js.carousel_dot": "Ir al slide"
@@ -149,7 +150,7 @@ const translations = {
 
     en: {
         // Page title
-        "page.title": "Valentina Dev | Freelance Web Developer",
+        "page.title": "Luisana Dev | Freelance Web Developer",
 
         // Nav
         "nav.about": "About me",
@@ -176,7 +177,7 @@ const translations = {
         "about.title2": "I solve problems.",
         "about.text1": "I'm a web developer with 3+ years of experience building websites and applications that help businesses grow in the digital world. I specialize in frontend development with React and Next.js, but I also handle the backend with Node.js.",
         "about.text2": "My approach goes beyond code: I understand your business goals and translate them into digital solutions that truly work. Every pixel, every interaction, every line of code has a purpose.",
-        "about.img_alt": "Valentina - Web Developer",
+        "about.img_alt": "Luisana - Web Developer",
         "about.h1_title": "Fast & efficient",
         "about.h1_desc": "On-time delivery, always. Your time matters as much as mine.",
         "about.h2_title": "Clear communication",
@@ -234,8 +235,8 @@ const translations = {
         "testimonials.tag": "Testimonials",
         "testimonials.title1": "What my clients",
         "testimonials.title2": "are saying.",
-        "testimonial1.text": "\"Valentina completely transformed our online store. Sales skyrocketed from the very first month. Her attention to detail and ability to understand our needs was impressive.\"",
-        "testimonial2.text": "\"Working with Valentina was the best decision for our startup. She built our entire SaaS platform from scratch, and the quality exceeded all expectations. Highly professional and incredibly talented.\"",
+        "testimonial1.text": "\"Luisana completely transformed our online store. Sales skyrocketed from the very first month. Her attention to detail and ability to understand our needs was impressive.\"",
+        "testimonial2.text": "\"Working with Luisana was the best decision for our startup. She built our entire SaaS platform from scratch, and the quality exceeded all expectations. Highly professional and incredibly talented.\"",
         "testimonial3.text": "\"She redesigned our studio's website and the result was spectacular. She perfectly captured the essence of our brand. Organic traffic tripled in two months.\"",
         "testimonial4.text": "\"Professional, creative, and super responsible. She delivered our e-commerce ahead of schedule with extra features we hadn't even thought of. We'll definitely work together again.\"",
         "testimonial3.platform": "Direct referral",
@@ -280,12 +281,13 @@ const translations = {
         "footer.services": "Services",
         "footer.portfolio": "Portfolio",
         "footer.contact": "Contact",
-        "footer.rights": "&copy; 2026 Valentina Dev. All rights reserved.",
-        "footer.made": "Made with <span style=\"color: #a78bfa;\">code</span> and lots of coffee.",
+        "footer.rights": "&copy; 2026 Luisana Dev. All rights reserved.",
+        "footer.made": "Made with <span style=\"color: #a78bfa;\">code</span> and lots of RedBull's.",
 
         // JS dynamic
         "js.sending": "Sending...",
         "js.sent": "Message sent!",
+        "js.error": "Error, try again",
         "js.carousel_prev": "Previous",
         "js.carousel_next": "Next",
         "js.carousel_dot": "Go to slide"

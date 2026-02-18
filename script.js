@@ -379,7 +379,36 @@ contactForm.addEventListener('submit', (e) => {
     `;
     btn.disabled = true;
 
-    setTimeout(() => {
+    const formData = new FormData(contactForm);
+    const data = Object.fromEntries(formData);
+
+    const projectLabels = {
+        web: 'Sitio Web',
+        ecommerce: 'E-commerce',
+        app: 'Aplicación Web',
+        redesign: 'Rediseño',
+        other: 'Otro'
+    };
+
+    const json = JSON.stringify({
+        access_key: data.access_key,
+        subject: `💼 Nuevo contacto: ${data.name}`,
+        from_name: `Portfolio - ${data.name}`,
+        replyto: data.email,
+        botcheck: data.botcheck,
+        "Nombre": data.name,
+        "Email": data.email,
+        "Tipo de proyecto": projectLabels[data.project] || data.project || 'No especificado',
+        "Mensaje": data.message
+    });
+
+    fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: json
+    })
+    .then(response => response.json())
+    .then(data => {
         btn.innerHTML = `
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="20 6 9 17 4 12"/>
@@ -387,14 +416,19 @@ contactForm.addEventListener('submit', (e) => {
             ${t['js.sent']}
         `;
         btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
-
+        contactForm.reset();
+    })
+    .catch(error => {
+        btn.innerHTML = `${t['js.error'] || 'Error, intenta de nuevo'}`;
+        btn.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+    })
+    .finally(() => {
         setTimeout(() => {
             btn.innerHTML = originalText;
             btn.style.background = '';
             btn.disabled = false;
-            contactForm.reset();
         }, 3000);
-    }, 1500);
+    });
 });
 
 // --- Smooth Scroll ---
@@ -421,9 +455,9 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
-// --- Tilt effect (desktop, GPU-accelerated) ---
+// --- Tilt effect (desktop, GPU-accelerated) - only service cards ---
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const cards = document.querySelectorAll('.carousel-slide, .service-card');
+    const cards = document.querySelectorAll('.service-card');
 
     cards.forEach(card => {
         card.addEventListener('mousemove', (e) => {
